@@ -1,0 +1,21 @@
+{
+  "version": "2026-12-14.1",
+  "stages": ["scope", "source_audit", "minimal_reproduction", "interface_validation", "production_experiment", "scientific_interpretation", "manuscript_draft", "integrity_review", "peer_review", "revision", "final_package"],
+  "records": ["workflow_record", "evidence_ledger", "artifact_index", "decision_log"],
+  "evidence_statuses": ["verified", "diagnostic", "hypothesis", "blocked"],
+  "writing_statuses": ["BLOCKED", "CONDITIONAL", "READY"],
+  "guidance": [
+    "Develop the study question with the researcher from literature, methods, data and human ideas. Record each source's role, the accepted connection and rejected alternatives; carry the study through reproduction, production analysis and manuscript revision.",
+    "Researchers may correct the work at any stage. Reopen the earliest affected stage, preserve historical artifacts, invalidate dependent acceptance and claims, and rerun affected checks. At claim acceptance and manuscript readiness, recheck current source, configuration, input and result identities against the accepted run.",
+    "Reproduce the specified published method before transferring it. A learned policy, objective, action space, evaluator and checkpoint semantics are part of that method.",
+    "Preserve the verified reference. Specify the physical test and its source-backed criterion in advance. Check inputs, definitions, units, assumptions and domain prerequisites. Test all intended changes together. If the full test and scale-up checks pass, proceed at the authorized scale without mandatory stepwise diagnosis.",
+    "If the full test fails, preserve the failure, block scale-up and return to the verified reference. Introduce one change at a time against the last passing calculation. At step n, investigate interactions, retain earlier passing changes and correct implementation errors. Retest step n before advancing to n+1. Reassess genuine changes in physics with the researcher.",
+    "After diagnosis, repeat the full target test with all changes present. Passing intermediate checks alone cannot authorize production. Record the inputs, assumptions, criteria, results and decisions for each attempt. Investigate unresolved discrepancies before tuning training settings.",
+    "In cosmology check observables, units, full supplied covariance, shared nuisance parameters and reference cosmology recovery. In gravitational-wave work check waveform support, detector response, PSD, SNR and inference calibration.",
+    "A minimum reproduction must preserve the relevant method. A production run must preserve the registered file counts, samples per file, parameter ranges and independent evaluation split.",
+    "Keep diagnostics, scientific findings and proposed interpretations distinct. Readiness requires evidence for the exact intended claim; an LLM proposal and a successful command are insufficient.",
+    "Write manuscripts around the scientific question, measured results and source-grounded interpretation. Use verified citations, domain-appropriate figures, author accountability and the chosen journal style.",
+    "Continue authorized routine work automatically. Ask for a decision when changing scientific scope, data, model, assumptions or resource commitments. Explain conclusions in complete sentences."
+  ],
+  "runtime_scope": "The skill and agent prompt share this protocol. Native platform states are a coarser persisted lifecycle and do not enforce every S0-S10 condition automatically."
+}

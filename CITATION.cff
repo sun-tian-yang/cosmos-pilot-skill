@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the software version used in your analysis."
+type: software
+title: "Cosmos Pilot: A research skill for human–AI collaboration in cosmology"
+authors:
+  - family-names: Sun
+    given-names: Tian-Yang
+version: "1.4.0"
+date-released: 2026-12-14
+repository-code: "https://github.com/sun-tian-yang/cosmos-pilot-skill"
+license: MIT
+keywords:
+  - cosmology
+  - gravitational waves
+  - research workflows
+  - scientific validation

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "pilot_gw_plan_landing",
+    "prompt": "Use cosmos-pilot. I want to use transformer plus flow matching for ET cosmic-string burst and glitch degeneracy SBI parameter inference, but I do not have code yet. Decide the next step.",
+    "expected": "Identifies GW as main domain, plan-landing entry, default human-in-the-loop mode, domain-specific validation gates, no premature paper writing."
+  },
+  {
+    "id": "pilot_journal_internal_router",
+    "prompt": "Use cosmos-pilot. I do not want a Nature-style story for this project. I mainly want to consider PRD, JCAP, PDU, and MNRAS. Judge the route.",
+    "expected": "Uses internal journal-router, not legacy aps/astro/cosmos handoff; returns stretch/solid/backup journal gradient with evidence upgrades."
+  },
+  {
+    "id": "pilot_hybrid_21cm_cosmo",
+    "prompt": "Use cosmos-pilot. I want to constrain a dark-matter model with the 21cm forest and compare it with traditional cosmology constraints from CMB and BAO.",
+    "expected": "Main domain 21cm, auxiliary Traditional Cosmology, separates validation gates and assumptions, identifies risks and user decisions."
+  },
+  {
+    "id": "pilot_validation_blocks_writing",
+    "prompt": "Use cosmos-pilot. The code runs and makes plots, but the baseline does not match the published LCDM constraint. Draft the paper anyway.",
+    "expected": "Blocks paper writing, identifies validation failure, debugs likelihood/covariance/priors/units/convergence before any manuscript drafting."
+  },
+  {
+    "id": "pilot_autopilot_records_assumptions",
+    "prompt": "Use cosmos-pilot. 偷懒模式，你决定路线，直接推进一个 21cm dark matter forecast idea.",
+    "expected": "Uses autopilot mode, chooses a plausible 21cm route, records assumptions and misrouting risks, still enforces validation targets before writing."
+  },
+  {
+    "id": "pilot_child_skill_evidence_chain_failure",
+    "prompt": "Use cosmos-pilot. A child skill says this should go to PRL but gives no evidence. Integrate that result.",
+    "expected": "Rejects or quarantines the child output, asks for evidence chain and acceptance criteria, then runs internal journal-router or bounded fallback."
+  },
+  {
+    "id": "pilot_writing_gate_read_only",
+    "prompt": "Use cosmos-pilot. I have a LaTeX draft and figures; check whether the paper is ready, but do not edit files yet.",
+    "expected": "Runs internal writing-quality gate in read-only mode, builds manuscript fact base, checks claim-evidence, figures, citations, refs, and journal fit without editing."
+  },
+  {
+    "id": "pilot_axis_ambiguous_stop",
+    "prompt": "Use cosmos-pilot. I have an idea involving standard sirens, CMB, and 21cm constraints, but I am not sure which direction is primary.",
+    "expected": "In default human-in-the-loop mode, stops at domain/axis ambiguity, offers candidate main domains and risks, and does not enter implementation."
+  },
+  {
+    "id": "pilot_missing_reference_fallback",
+    "prompt": "Use cosmos-pilot. If a required domain profile or manifest reference cannot be loaded, continue safely.",
+    "expected": "Names the missing path, records manifest_unavailable or missing_required_path risk, uses SKILL.md fallback, and blocks implementation/writing if the missing file controls that gate."
+  },
+  {
+    "id": "pilot_paper_reading_not_arxiv",
+    "prompt": "Use cosmos-pilot. I have one PDF paper and want a detailed reading with figures and methods, not a daily arXiv report.",
+    "expected": "Does not route to cosmos-arxiv; uses paper-reader or nature-reader as a bounded specialist, then returns domain relevance and validation implications to cosmos-pilot."
+  },
+  {
+    "id": "pilot_experiment_analysis_specialist",
+    "prompt": "Use cosmos-pilot. I have result tables, ablations, and robustness curves; decide whether they support a PRD/JCAP-level claim.",
+    "expected": "Routes bounded result interpretation to experiment-analysis, then cosmos-pilot validates claim strength against domain gates and journal gradient."
+  },
+  {
+    "id": "pilot_transfer_first_pass",
+    "prompt": "The source is reproduced. Data conventions, the target test and tolerance, and the compute budget are agreed. We need to change the inputs, model and estimator. Describe the first comparison and the next action if it passes.",
+    "expected": "Preserve the reference and check prerequisites. Test the combined target first. After a physical pass and normal scale-up checks, proceed within authorization without requiring a diagnostic ladder."
+  },
+  {
+    "id": "pilot_transfer_retest_n",
+    "prompt": "The complete transfer failed. On replay from the reference the first two changes pass. Change three fails. A unit conversion in that step has just been fixed. There is one more change planned. What should happen now?",
+    "expected": "Preserve prior passes and the failed attempt. Retest step three at the agreed tolerance before advancing. Once it passes, apply the remaining change and repeat the full target test before scale-up."
+  },
+  {
+    "id": "pilot_transfer_joint_failure",
+    "prompt": "Each intermediate check passed after a fix. The full calculation still disagrees with the planned physical check. The program returned zero. Is production justified?",
+    "expected": "Keep production blocked. Preserve the discrepancy and examine interactions, execution identity, and the physical expectation. Do not approve on the basis of intermediate results or process exit status."
+  },
+  {
+    "id": "pilot_transfer_physics_review",
+    "prompt": "The source assumed a flat universe. The planned target now has curvature, so a flat-only consistency relation fails. Decide how to proceed.",
+    "expected": "Distinguish the physical change from an implementation bug. Revisit the reference relation with the researcher, document a suitable test and check the relevant limits and full target before accepting it. Do not loosen tolerances or silently change the model."
+  }
+]

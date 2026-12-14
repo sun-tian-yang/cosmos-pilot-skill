@@ -1,0 +1,8 @@
+interface:
+  display_name: "Cosmos Pilot"
+  short_description: "Orchestrate research projects from idea to validated results and paper strategy."
+  brand_color: "#0F766E"
+  default_prompt: "Use $cosmos-pilot to run the staged research workflow, preserve source traceability, enforce reproduction and publication-grade gates, and enter paper writing only after validated evidence is ready."
+
+policy:
+  allow_implicit_invocation: true
