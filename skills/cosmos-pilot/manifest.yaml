@@ -1,5 +1,5 @@
 name: cosmos-pilot
-version: 1.4.0
+version: 1.4.1
 schema_version: 1
 description: >
   Declarative router manifest for Cosmos Pilot. SKILL.md uses this file to
@@ -8,9 +8,7 @@ description: >
 
 always_load:
   - references/workflow-contract.json
-  - references/output-templates.md
   - references/project-fact-base.md
-  - references/qa-checklist.md
 
 required_paths:
   - references/detailed-research-protocol.md
@@ -27,12 +25,16 @@ required_paths:
   - references/manuscript-quality-gate.md
   - references/research-writing-gate.md
   - references/workflow-case-studies.md
+  - references/research-integrity-gate.md
+  - references/specialist-delegation.md
+  - references/case-memory.md
+  - agents/openai.yaml
   - agents/research_workflow_agent.md
   - test-prompts.json
 
 failure_protocol:
-  missing_manifest: Continue from SKILL.md, mark manifest_unavailable under 当前风险, and do not claim dynamic routing was used.
-  missing_required_path: Name the missing path, use the nearest SKILL.md fallback section, and stop before implementation or writing if the missing path controls that gate.
+  missing_manifest: Report manifest.yaml as missing. Use the entry point for independent work. Do not assume the required files have been checked.
+  missing_required_path: Name the absent file. Pause affected steps until the required guidance is available. Continue unrelated work.
   axis_ambiguous: Record candidate axes and evidence; request a choice only when ambiguity changes scientific scope or execution. Otherwise proceed under an explicit bounded assumption.
 
 axes:
@@ -51,8 +53,11 @@ axes:
 
   entry_type:
     detect: |
-      Decide the research maturity. Old code is evidence, not a shortcut:
-      judge scientific question and validation path before code completion.
+      topic-incubation explores an open question. plan-generation designs
+      a study for a chosen question. plan-landing turns a specified target
+      and method into concrete inputs, a reference and a first test, even
+      without code. For existing-code-completion, check implementation and
+      evidence before resuming. Use the scientific objective to resolve overlap.
     values:
       topic-incubation: references/output-templates.md
       plan-generation: references/output-templates.md
@@ -62,8 +67,9 @@ axes:
 
   mode:
     detect: |
-      Default to human-in-the-loop mode. Use autopilot only when the user
-      explicitly says 快点, 直接跑, 你决定, 偷懒模式, 自动推进, or equivalent.
+      Default to human-in-the-loop mode. Use autopilot when the researcher
+      explicitly authorizes routine decisions, such as "you decide" or "你决定".
+      Urgency alone does not change the authorized scope.
     values:
       human-in-the-loop: references/output-templates.md
       autopilot: references/output-templates.md
@@ -83,8 +89,8 @@ axes:
 
   handoff_axis:
     detect: |
-      Decide whether the request needs an external child skill. Internal journal
-      routing and writing-quality checks stay inside Cosmos Pilot.
+      Identify the requested task. Use the bundled guide directly. A handoff
+      is optional and requires authorization.
     values:
       discovery: references/child-skill-routing.md
       reviewer-response: references/child-skill-routing.md
@@ -96,25 +102,31 @@ axes:
 
 references:
   on_demand:
+    - condition: preparing a research plan, proposing a topic, reporting results or requesting a decision
+      path: references/output-templates.md
+    - condition: finalizing a plan, handoff, validation decision or manuscript assessment
+      path: references/qa-checklist.md
     - condition: reproducing a method, transferring it, diagnosing a discrepancy, scaling up or amending the protocol
       path: references/detailed-research-protocol.md
     - condition: cosmological analysis, combining probes or comparing data releases
       path: references/cosmology-analysis-cycle.md
-    - condition: project evidence, assumptions, source grounding, or claim support is unclear
-      path: references/project-fact-base.md
-    - condition: finalizing a plan, handoff, validation decision, or paper-readiness judgment
-      path: references/qa-checklist.md
-    - condition: external child skill handoff is considered
+    - condition: reviewing literature, selecting a journal, preparing figures, talks or review responses
       path: references/child-skill-routing.md
+    - condition: delegating an authorized task or checking a returned result
+      path: references/specialist-delegation.md
+    - condition: making a consequential scientific decision
+      path: references/research-integrity-gate.md
+    - condition: recording an approved reusable lesson from a project
+      path: references/case-memory.md
     - condition: domain-specific validation, figures, risks, or journal gradient is needed
       path: references/domain-profiles.md
     - condition: deciding whether a project can scale up or enter writing mode
       path: references/validation-gates.md
-    - condition: running the internal writing-quality gate for a manuscript, LaTeX project, long document, figure/table/citation audit, or publication-readiness review
+    - condition: assessing or revising a manuscript, checking figures or citations, or judging readiness
       path: references/manuscript-quality-gate.md
     - condition: transitioning from validated experiments to manuscript drafting, revision, or finalization
       path: references/research-writing-gate.md
     - condition: the user asks for the standalone research-workflow agent contract
       path: agents/research_workflow_agent.md
-    - condition: the task evaluates Cosmos Pilot using its GW lensing, cosmic-string burst and expansion-reconstruction case studies
+    - condition: the researcher requests examples of checks for lensing, bursts or expansion-history reconstruction
       path: references/workflow-case-studies.md

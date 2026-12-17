@@ -1,106 +1,50 @@
-# Internal / External Routing
+# Working directly on research tasks
 
-Cosmos Pilot keeps main workflow control. Journal routing and writing quality
-control are internal modules, not default standalone handoffs.
+Use the available project files and tools. These instructions require no
+other skill. If an input or tool is unavailable, report what remains
+unverified and complete the independent checks you can perform.
 
-## Internal Modules
+## Choosing a journal
 
-Use the internal journal-router when the task is about mainstream physics,
-astronomy, or cosmology journal fit.
+Choose a venue only when requested or when a writing decision depends on it.
+Match the main scientific contribution and the strength of its evidence to
+the intended readership. Verify current requirements before submission.
 
-APS / Physical Review route:
-- PRD, PRL, PRR, PRX, PRX Intelligence
-- theoretical physics framing, novelty, referee risk, cover-letter positioning
-- gravity, cosmology, particle cosmology, field theory, statistical or computational physics
+- Physical Review journals: explain the physical advance, relevant limits
+  or comparison, and the evidence for the method or result.
+- Astronomy journals such as ApJ, MNRAS and A&A: identify the observational,
+  instrumental, survey or astrophysical implications.
+- Cosmology and astroparticle journals such as JCAP, Physics of the Dark
+  Universe and EPJC: relate the inference, forecast or model comparison to
+  the physical question and the probes used.
+- For a broad scientific audience, explain why the result matters outside
+  its subfield. Consider that route only when the question and evidence
+  justify it.
 
-Astronomy / Astrophysics route:
-- ApJ, ApJL, ApJS, AJ, MNRAS, A&A
-- observational astrophysics, survey data, catalogs, instruments
-- galaxies, stars, weak lensing, CMB/LSS as observational astronomy products
+For a shortlist, give the best fit and alternatives, each with an unmet
+requirement or likely reviewer concern if relevant. Do not predict acceptance.
 
-Cosmology / Astroparticle route:
-- JCAP, Physics of the Dark Universe, EPJC
-- cosmology, astroparticle, dark sector, inflation, neutrinos
-- CMB/LSS constraints, MCMC, Boltzmann solvers, N-body, parameter inference
+## Finding and using evidence
 
-For cross-domain work, identify one primary journal route and one secondary
-journal route. Do not hand off to legacy standalone `aps`, `astro`, or
-`cosmos` by default.
+- For one paper, inspect its methods, assumptions, figures and limitations.
+  Point to the section or figure supporting each transferable result.
+- For a literature comparison, record the search scope and compare methods,
+  data, controls and remaining uncertainties. Use a daily arXiv listing
+  only for a requested batch report.
+- For a citation check, verify the exact claim and publication version.
+  Distinguish an abstract-level match from verification in the paper.
+- For a reviewer response, link each point to a passage, calculation or
+  unresolved question. Never report a planned change as completed.
 
-Use the internal writing-quality gate when the task is about paper, LaTeX, book,
-technical report, figure/table, citation, formula, terminology, compile, or
-sync quality control. Default to read-only review first, then edit only after
-explicit user approval.
+## Figures and presentations
 
-## External Skill Capability Scan
+For a data plot, trace plotted quantities to results. Check labels, units,
+uncertainty, physical limits, grayscale readability and the target format.
+For a schematic, make each arrow match an actual dependency or decision.
+Keep labels and shapes editable when requested. For talks, match each
+result to its source and distinguish forecasts from measurements.
 
-Before handoff to an external standalone skill, inspect that skill's `SKILL.md`
-and record:
-
-- scope
-- expected inputs
-- expected outputs
-- strengths
-- missing pieces or risks
-- whether it is appropriate for the current task
-
-External standalone skills normally available:
-
-- `cosmos-arxiv`
-- `cosmos-review`
-- `cosmos-drawio`
-- `aps-figure`
-- `cosmos-ppt`
-
-## Literature Routing
-
-Use cosmos-arxiv only for an explicitly requested daily/latest arXiv batch report.
-Use literature-review or nature-academic-search for general literature search,
-paper-reader for an individual paper, and the applicable writing skill for
-citation assessment or correspondence. Check each installed skill's actual scope.
-
-## Figure Routing
-
-Route figure work by figure type and journal axis.
-
-- Use `aps-figure` for APS / Physical Review manuscript data figures, matplotlib or ggplot style updates, PRD/PRL/PRR/PRX/PRX Intelligence visual conventions, low-FPR metric plots, posterior diagnostics, robustness scans, ablation figures, and figure QA where compact referee-readable style matters.
-- Use `cosmos-drawio` for editable mechanism diagrams, physics schematics, architecture diagrams, and draw.io figure sets.
-- Use `nature-figure` only when the user explicitly asks for Nature-family, Science/Cell-style, or broad high-impact visual language.
-- For an APS manuscript with both schematic and data plots, use `cosmos-drawio` for the schematic and `aps-figure` for quantitative plots, then let Cosmos Pilot check consistency across the figure set.
-- Do not let a figure specialist change the central claim, journal route, validation gate, or project fact base.
-
-## Handoff Prompt Template
-
-```text
-Use $<child-skill> for a bounded subtask under Cosmos Pilot supervision.
-
-Task:
-<exact subtask>
-
-Project context:
-<scientific question, current maturity, target, constraints>
-
-Inputs:
-<files, claims, results, journal candidates, code/data paths>
-
-Boundaries:
-<what not to decide, what not to change, assumptions to avoid>
-
-Required output:
-<specific table/list/text format>
-
-Acceptance criteria:
-<what Cosmos Pilot will check before integrating the result>
-
-Return to Cosmos Pilot:
-Summarize findings, confidence, unresolved risks, and recommended next action.
-```
-
-## Fallback Mechanism
-
-If a child skill is unavailable, too narrow, stale, or vague:
-
-1. State why handoff is unsafe.
-2. Execute the relevant subprocess directly.
-3. Use the same output and acceptance criteria that a child skill would have used.
-4. Mark residual risk explicitly.
+For writing or review, use `research-writing-gate.md` and
+`manuscript-quality-gate.md` as applicable. Review without editing unless
+the user requested edits. If the researcher has authorized a handoff, see
+`specialist-delegation.md` for what to share and how to verify the result.

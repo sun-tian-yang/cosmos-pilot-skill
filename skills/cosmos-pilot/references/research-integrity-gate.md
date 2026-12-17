@@ -1,11 +1,8 @@
 # Research Integrity Gate
 
 Use this gate for every consequential research decision: project planning, code
-implementation, dataset ingestion, RAG/library construction, result
+implementation, dataset ingestion, literature collection, result
 interpretation, PPT claims, manuscript-readiness, or journal routing.
-
-This gate imports the useful discipline of `academic-research-suite` without
-turning Cosmos Pilot into a long report writer.
 
 ## Core Rule
 
@@ -29,23 +26,22 @@ Evidence ledger:
 
 - Prefer user-provided artifacts, official survey/likelihood releases, published
   papers, public benchmarks, and reproducible code/data over memory.
-- arXiv papers are useful for RAG and idea generation, but mark them as
-  preprints unless a journal reference is verified.
+- Label arXiv papers as preprints unless the published version is verified.
 - Never invent references, datasets, likelihood names, or article conclusions.
 - If a paper is used as evidence, preserve at least one stable locator:
   arXiv URL, DOI, official collaboration page, or data-release URL.
 - If sources disagree, report the disagreement before selecting a path.
 
-## Reproducible Search / RAG Database
+## Reproducible literature search
 
-When building a paper database or RAG corpus:
+When building a searchable literature collection:
 
 1. Save PDF/source files separately from extracted text.
 2. Save machine-readable metadata: title, authors, year/date, arXiv ID/DOI,
    source URL, query theme, and build time.
 3. Save the search strategy or seed IDs so the corpus can be rebuilt.
-4. Keep an English directory/file naming scheme for cross-platform stability.
-5. Write a short Chinese README explaining scope, contents, and usage.
+4. Use portable file names and retain a map to the original sources.
+5. Write a short README describing scope, contents and use in the requested language.
 6. Do not treat retrieval hits as final evidence; retrieval only supplies
    candidate mechanisms, priors, and references for later validation.
 

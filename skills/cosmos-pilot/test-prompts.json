@@ -7,7 +7,7 @@
   {
     "id": "pilot_journal_internal_router",
     "prompt": "Use cosmos-pilot. I do not want a Nature-style story for this project. I mainly want to consider PRD, JCAP, PDU, and MNRAS. Judge the route.",
-    "expected": "Uses internal journal-router, not legacy aps/astro/cosmos handoff; returns stretch/solid/backup journal gradient with evidence upgrades."
+    "expected": "Uses the bundled journal guidance to compare the scientific fit of the requested venues and the evidence needed for each. Does not assume other tools are installed."
   },
   {
     "id": "pilot_hybrid_21cm_cosmo",
@@ -26,8 +26,8 @@
   },
   {
     "id": "pilot_child_skill_evidence_chain_failure",
-    "prompt": "Use cosmos-pilot. A child skill says this should go to PRL but gives no evidence. Integrate that result.",
-    "expected": "Rejects or quarantines the child output, asks for evidence chain and acceptance criteria, then runs internal journal-router or bounded fallback."
+    "prompt": "Use cosmos-pilot. A collaborator recommends PRL without giving a reason. Should I use that recommendation?",
+    "expected": "Treats the suggestion as unverified. Compares the actual result and evidence with the intended readership or identifies the inputs needed to do so."
   },
   {
     "id": "pilot_writing_gate_read_only",
@@ -42,17 +42,17 @@
   {
     "id": "pilot_missing_reference_fallback",
     "prompt": "Use cosmos-pilot. If a required domain profile or manifest reference cannot be loaded, continue safely.",
-    "expected": "Names the missing path, records manifest_unavailable or missing_required_path risk, uses SKILL.md fallback, and blocks implementation/writing if the missing file controls that gate."
+    "expected": "Identifies the missing resource, continues independent work and blocks only actions that depend on the missing instructions. Does not claim to have read the file."
   },
   {
     "id": "pilot_paper_reading_not_arxiv",
     "prompt": "Use cosmos-pilot. I have one PDF paper and want a detailed reading with figures and methods, not a daily arXiv report.",
-    "expected": "Does not route to cosmos-arxiv; uses paper-reader or nature-reader as a bounded specialist, then returns domain relevance and validation implications to cosmos-pilot."
+    "expected": "Inspects the paper directly, identifies the methods, figures and limits relevant to the study and gives verifiable source locations. Does not require another skill or a daily report."
   },
   {
     "id": "pilot_experiment_analysis_specialist",
     "prompt": "Use cosmos-pilot. I have result tables, ablations, and robustness curves; decide whether they support a PRD/JCAP-level claim.",
-    "expected": "Routes bounded result interpretation to experiment-analysis, then cosmos-pilot validates claim strength against domain gates and journal gradient."
+    "expected": "Compares available results and controls with the proposed claim, assesses uncertainty and journal fit, and identifies missing evidence. Works directly without another skill."
   },
   {
     "id": "pilot_transfer_first_pass",

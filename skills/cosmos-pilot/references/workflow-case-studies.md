@@ -1,25 +1,18 @@
-# Workflow case studies
+# Choosing checks for a new study
 
-These profiles describe the three research applications motivating Cosmos Pilot.
-They are instructions for source and validation choices, not current progress
-reports. Actual measurements, accepted criteria, configurations and completion
-states belong to each project's records.
-
-For the Cosmos Pilot manuscript, the cases have complementary roles: extension
-of an existing GW analysis, application to a candidate cosmological source, and
-joint inference from cosmological observations. This is an argument order, not
-a dependency between their data or results. Do not turn this particular case
-selection into a compulsory template for unrelated projects.
+These examples show how to choose a physical test. Use the sources and
+conditions of the study at hand. Each example stands alone and requires
+no access to any other project.
 
 ## GW lensing with blips
 
-Start from the registered lensing paper and its code. Preserve the waveform,
+Identify the reference lensing paper and its code. Preserve the waveform,
 noise, detector conventions and relevant learned components during reproduction.
 For transfer to a GW signal with one blip, verify the selected Gengli version,
-morphology, time placement, SNR definition and overlap controls. Source-aligned
-production counts and file-independent evaluation must come from the project
-manifest. Ranking and score calibration do not by themselves validate physical
-mechanisms or posterior coverage.
+morphology, time placement, signal-to-noise ratio (SNR) and overlap controls.
+Check the sample counts and independent evaluation split against the study
+design and source files. Test the physical mechanism and posterior coverage
+separately from classification performance.
 
 ## Cosmic-string burst inference
 
@@ -33,24 +26,24 @@ physical sources; simulated cusp bursts do not establish their detection.
 
 ## Bayesian symbolic cosmology
 
-Start from the selected symbolic-regression implementation, including its learned
-policy and objective when present. Check the original example and the required
-covariance limits, then test the complete target. If it fails, isolate changes
-to observables, data, covariance and nuisance treatment under section 3 of
-`detailed-research-protocol.md`. CC, BAO and supernova likelihoods need
-consistent units and covariance ordering. Use the
-project's exact registered releases; never silently substitute an older release.
+Start from the selected symbolic-regression implementation. If a trained model
+chooses how to extend an expression, use its actual selection rule and
+objective. Check the original example and covariance limits, then test the
+complete target. If it fails, isolate changes to observables, data, covariance
+and nuisance parameters under section 3 of `detailed-research-protocol.md`.
+
+For cosmic chronometers, baryon acoustic oscillations and supernovae, check
+units and covariance ordering against the specified data releases.
+Never silently substitute an older release.
 Derive the study's chosen diagnostic from the fitted expansion history.
-For the current model-averaging study, derive w(z) for each retained function
-under the stated conservation assumptions. Treat Om(z) as a separate diagnostic
-only when requested. Neither derived curve is independent observational data.
+For example, when averaging over expansion histories, derive the dark-energy
+equation of state w(z) for each function under the stated conservation
+assumptions. Do not count a derived diagnostic as independent data.
 Expression validity, likelihood agreement and posterior sampling are distinct
-checks. Do not diagnose source-policy failure from a substitute random sampler.
+checks. Results from random expressions cannot establish how a trained sampler behaves.
 
 ## How these cases inform the workflow
 
 A recorded source comparison can identify an execution mismatch, a scientific
 assumption change or an insufficient validation object. Keep those outcomes
 distinct and preserve both the accepted checks and the remaining limitations.
-The case profiles do not require a specific compute host, model provider, journal
-or unpublished numerical result.

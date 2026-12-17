@@ -1,135 +1,56 @@
-# Output Templates
+# Communicating research decisions
 
-Use concise versions for small tasks and fuller versions for project planning.
+Write in the user's language and follow the requested format. Use the relevant
+fields below as a checklist. Keep implementation details in project records
+unless the user needs them to make a decision or reproduce a calculation.
 
-## Plain-language research output contract
+## Choosing or planning a topic
 
-This template is used for user-facing research topic and project-plan outputs. The routing fields below may remain compact, but the scientific content must be readable without prior knowledge of the abbreviations.
+1. State the recommendation and how it builds on the researcher's work.
+2. Give a descriptive title in the user's language.
+3. Ask a testable scientific question.
+4. Explain the physical motivation and relevance to the project.
+5. Identify what the source study established, what will be reused and what
+   the new study must test.
+6. Outline the analysis in order, including data, models, comparisons and
+   training or search only where needed.
+7. State the reference result, the observable and the acceptance criterion.
+8. Identify deliverables, data access and compute requirements.
+9. Explain dependencies on related studies, if any.
+10. Name the main risks, stopping conditions and decisions for the researcher.
 
-### Required order for topic incubation and plan generation
+When comparing several topics, summarize the question, feasibility, expected
+contribution, cost, test and risk for each. For related studies, specify which
+output would become an input to another analysis and how it would be validated.
+Keep a proposed contribution distinct from a demonstrated advance.
 
-1. **一句话建议**：先直接说推荐哪条路线，以及它为什么接着用户已有工作。
-2. **人话版课题名**：用完整中文写研究对象、问题和目标；英文术语/缩写只在括号中补充。
-3. **科学问题**：用一个问句说明要解释或检验的物理/统计问题。
-4. **为什么适合当前研究线**：连接用户已有论文、代码、数据或物理问题。
-5. **方法来源与迁移边界**：写清引用论文实际做了什么，本课题借用哪一部分，哪些内容仍是假设或待验证。
-6. **实施步骤**：按数据、模型、训练/搜索、对照实验、评估顺序写；每一步用动词开头。
-7. **成功判据**：列出预先冻结的量化指标和对标对象。区分探索性诊断与论文级证据。
-8. **交付物**：列出数据表、模型、图、代码、日志或报告。
-9. **与配套课题的接口**：明确输入、输出和依赖关系，不能只说“为主课题打基础”。
-10. **风险与停止条件**：说明什么结果会证明路线不值得继续。
+## Progress and results
 
-### Language rules
+- What has actually been verified, and with which comparison?
+- What does the result imply for the physical question?
+- Which uncertainties or missing inputs affect the interpretation?
+- What will happen next within the agreed scope? For running calculations,
+  give observed progress and an estimated remaining time if supported.
 
-- Do not use unexplained noun chains such as `LLM-guided glitch-aware NPE front-end OOD calibration` as a title or opening sentence.
-- Replace noun chains with complete sentences containing an actor, action, object and evaluation target.
-- Define each abbreviation at first use: “神经后验估计（neural posterior estimation, NPE）”。
-- Keep these categories separate: **方法**（怎么做）、**目标**（想改善什么）、**证据**（凭什么认为改善了）。
-- Use calibrated status words: “已由文献验证”“拟复现”“拟检验”“待验证”“假设”。Reserve “显示”“达到”“优于” for verified results.
-- If two topics are linked, describe the interface explicitly, for example: “本科生课题输出每个样本的 glitch 概率和误分类清单；主课题把该概率作为一个冻结的条件变量，并在独立测试集上验证它是否改善后验覆盖率。”
+Use complete sentences. Define unfamiliar terms and abbreviations. When a sampler
+keeps returning the same expressions, report how many distinct expressions
+it produced and how that limits the inference. Distinguish
+facts, assumptions, diagnostics and hypotheses. Use actual project values.
+For Chinese reports, explain the observation in a
+full sentence, for example “采样反复产生相同的表达式，能够用于比较的不同模型很少。”
+Use that description only when the sampled expressions support it.
 
-### Minimal candidate-topic schema
+## Decisions and handoffs
 
-```text
-课题名称（人话版）:
-一句话目标:
-科学问题:
-适合本人的原因:
-已有方法依据:
-本课题借用的方法:
-仍需检验的部分:
-实施步骤:
-成功判据与对标:
-交付物:
-与配套课题的接口:
-主要风险与停止条件:
-```
+State the recommended choice, the reason, the strongest alternative and
+what would change under each option. If a journal shortlist is requested,
+explain the audience, evidence needed and risks for each venue.
+For authorized collaboration, specify the task, inputs, boundaries, output
+and acceptance criteria using `specialist-delegation.md`.
 
-## Standard Response
+## Project records
 
-```text
-Detected axes:
-- domain:
-- entry_type:
-- mode:
-- journal_axis:
-- handoff_axis:
-
-Scientific domain:
-- Main:
-- Auxiliary:
-- 理由:
-- 已加载 profile:
-
-入口判断:
-- 类型:
-- 理由:
-
-运行模式:
-- 当前模式:
-- 是否需要确认:
-
-关键假设:
-- ...
-
-当前资源:
-- 代码:
-- 数据:
-- 文献:
-- 计算环境:
-- 目标期刊:
-
-下一步计划:
-1.
-2.
-3.
-
-是否调用子 skill:
-- 结论:
-- axis:
-- 内部模块:
-- specialist skill:
-- 子 skill:
-- handoff 任务:
-
-验证门槛:
-- 最小可通过标准:
-- 对标对象:
-- domain-specific checks:
-- 未通过/未验证项:
-
-当前风险:
-- ...
-
-需要我裁决的事项:
-- ...
-```
-
-## Candidate Topic Table
-
-| 选题 | 类型 | 可行性 | 创新性 | 数据/代码成本 | 验证路径 | 投稿潜力 | 风险 |
-|---|---|---:|---:|---:|---|---|---|
-
-Types:
-- 短平快
-- 稳妥增量
-- 冲刺
-
-## Journal Gradient
-
-| 档位 | 期刊 | 为什么适合 | 需要补强 | 风险 |
-|---|---|---|---|---|
-| 冲刺 |  |  |  |  |
-| 稳妥 |  |  |  |  |
-| 保底 |  |  |  |  |
-
-## Decision Point
-
-```text
-首选:
-理由:
-替代选择:
-如果选择 A:
-如果选择 B:
-需要你裁决:
-```
+Keep the domain, current stage, scope, review mode, source locations,
+assumptions, checks, unresolved risks and decisions with the project.
+Use the record definitions in `../SKILL.md` and `workflow-contract.json`.
+A short answer need not repeat these fields or describe how the task was routed.

@@ -5,10 +5,8 @@ test, interface check, pilot, toy subset, or agent proposal may guide the work,
 but cannot support an abstract number, main-text claim, main figure, or paper
 table.
 
-This contract distills the local `cosmos-pilot` writing-quality gate,
-`academic-research-suite` academic-pipeline checkpoints, and
-`research-writing` scientific-paper standards. They remain specialist resources
-under the pilot; this file defines the project-level acceptance contract.
+For reviews of an existing draft, use `manuscript-quality-gate.md` even if
+some results are still missing. Keep unsupported claims out of new prose.
 
 ## Entry criteria
 
@@ -52,7 +50,7 @@ not waive a mandatory integrity checkpoint. Limit revision loops to the number
 agreed in the paper configuration; unresolved issues become explicit
 limitations rather than silently disappearing.
 
-## Domain rules for these projects
+## Domain-specific checks
 
 ### GW
 
@@ -67,7 +65,8 @@ source-grounded decision.
 Report dataset releases, covariance ordering, units and `r_d` convention,
 SN nuisance/`M` or `H_0` treatment, CC preprocessing, priors, and probe-level
 chi-square. Reproduce a baseline such as LCDM before interpreting a symbolic
-expression. Treat `Om(z)` as a posterior-derived diagnostic only.
+expression. When deriving a diagnostic such as `Om(z)`, state the input posterior and
+assumptions and propagate the uncertainty.
 
 ## Final manuscript checklist
 

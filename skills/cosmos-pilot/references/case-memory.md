@@ -1,12 +1,9 @@
 # Case Memory
 
-Use this file as the protocol for future case-based adaptation. It is a
-placeholder for patterns learned from the user's real papers, rebuttals,
-accepted drafts, reviewer comments, and presentation habits.
-
-Do not add private manuscript text, unpublished numerical results, reviewer
-identities, or confidential correspondence unless the user explicitly approves
-that case for local skill memory.
+Use this format to record a reusable lesson in a project notebook with the
+researcher's approval. Keep case records outside the distributed skill.
+Do not include confidential correspondence, reviewer identities, unpublished
+measurements or manuscript text in shared instructions.
 
 ## When To Add A Case
 
@@ -24,7 +21,7 @@ Add a case only when it is reusable:
 ```text
 Case id:
 Source project/paper:
-Approved for skill memory: yes/no
+Approved for reuse: yes/no
 Domain:
 Task type:
 What worked:

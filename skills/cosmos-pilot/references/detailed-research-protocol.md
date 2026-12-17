@@ -9,10 +9,9 @@
 6. Reporting and delivery
 
 ## 1. Research lifecycle and authority
-Use the shared S0–S10 contract: scope, source audit, minimal reproduction,
-interface validation, production, interpretation, drafting, integrity review,
-review, revision and packaging. Maintain workflow, evidence, artifact and decision
-records. Keep project status separate from the scientific status of a claim.
+Use the project stages and four records defined in `../SKILL.md` and
+`workflow-contract.json`. Keep project progress separate from evidence
+for a particular scientific claim.
 Checkpoints are recording/reporting points, not automatic requests for renewed
 permission. Continue within explicit authorization. A failed transfer blocks
 scale-up while authorized diagnosis proceeds. Pause dependent work for a new
@@ -24,9 +23,11 @@ Identify the scientific question before reusing code. Register the exact source
 paper, code revision, data release, environment, inputs/units, likelihood, priors,
 training configuration and comparison object. Verify against a source result,
 trusted benchmark or physical limiting case before scale-up.
-For a learned method, execute the actual policy/model, objective, permitted
-actions, evaluator, optimizer and checkpoint semantics. Random or hand-written
-generators are interface diagnostics, not reproductions of a learned sampler.
+For trained models, check the architecture, objective, preprocessing and how
+saved weights are loaded. Check the optimizer when reproducing training.
+If a model learns which operation to choose next, reproduce the trained
+selection rule, the allowed operations and the evaluation function. A random
+generator can check data flow but cannot reproduce a trained sampler.
 Reproduce the minimum relevant calculation, preserving its method identity.
 Expensive source corpora or trained models may be reused only after identity,
 configuration and representative outputs have been checked. A smoke test does
@@ -80,7 +81,7 @@ cannot establish a passing physical test.
 
 ### Checks for locating a discrepancy
 Use the following checks where applicable:
-- actual entry point, imports, runtime, model/policy and checkpoint identity;
+- actual entry point, imports, environment, trained model and saved weights;
 - action/operator arity, parser and constant indices, legal-state masks and
   termination where relevant;
 - known-expression/simulator limits, finite values, domain and units;
@@ -119,17 +120,17 @@ For protocol amendments, preserve the previous text, record the reason and
 affected projects, check the revised instruction, and communicate it with
 project-specific acceptance criteria. Do not transfer data or conclusions
 between independent projects merely because a rule is shared.
-In the platform, reopen the earliest affected stage, preserve history and
-invalidate dependent acceptance/claims. Revalidate current input/configuration/
-code/result identity before accepting a claim again.
+In the project records, reopen the earliest affected stage. Preserve earlier
+results and mark dependent calculations and claims for revalidation. Check
+current data, settings, code and results before accepting a claim again.
 Do not imply that prompt updates enforce a scientific test in code. Record
 whether adoption was observed, merely requested, or not verified.
 
 ## 6. Reporting and delivery
 Use complete sentences and distinguish evidence, diagnosis, hypothesis and
 expectation. Report actual job IDs, status, measured progress and an appropriately
-qualified ETA; do not say unsubmitted work is running. Continued agent work
-requires a live executor, while cluster jobs can outlive an assistant session.
+qualified ETA; do not say unsubmitted work is running. A submitted job can
+continue independently. Check its status again when resuming the study.
 Build manuscripts from a claim–evidence map, preserve canonical terminology,
 verify citation support and compile the active source. Do not introduce
 unmeasured novelty, speed, reliability or model-preference improvements.
